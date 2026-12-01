@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Shakes Furniture</title>
+<meta name="description" content="Modern modular furniture that hangs on French cleats, inspired by Shaker peg rails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..800,100&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --paper:#f6f5f1;
+    --white:#ffffff;
+    --ink:#1c1c1c;
+    --ink-soft:#4a4a48;
+    --blue:#b2d9ff;
+    --yellow:#ffe633;
+    --blue-deep:#2b5f9e;
+    --grey:#e2e2de;        /* replaces blue above the configurator */
+    --grey-mid:#d2d2cd;
+    --bp-ink:#173f78;
+    --bp-paper:#f5faff;
+    --bp-grid:rgba(23,63,120,.09);
+    --bp-grid-strong:rgba(23,63,120,.16);
+    --display:'Fraunces', Georgia, serif;
+    --sans:'DM Sans', system-ui, -apple-system, sans-serif;
+    --mono:'Space Mono', ui-monospace, Menlo, monospace;
+    --hand:'Architects Daughter', 'Comic Sans MS', cursive;
+    --wrap:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  @media (max-width:600px){.wrap{padding:0 16px}}
+
+  /* ---------- shared bits ---------- */
+  .kicker{font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+  .squiggle{display:block;width:180px;height:14px;margin:10px 0 0}
+  .center .squiggle{margin-left:auto;margin-right:auto}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:16px 34px;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
+  .pill:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+  .pill:active{transform:translateY(0);box-shadow:none}
+  .pill.ghost{background:transparent}
+  .pill:focus-visible,.step button:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}
+
+  /* ---------- header ---------- */
+  header.top{padding:22px 0}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo svg{width:20px;height:36px;flex:none}
+  .logo span{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.01em;font-variation-settings:"SOFT" 100}
+  nav.links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  nav.links a{text-decoration:none;padding-bottom:2px;border-bottom:1.5px solid transparent}
+  nav.links a:hover{border-color:var(--ink)}
+  @media (max-width:820px){nav.links{display:none}}
+  header.top .pill{padding:11px 22px;font-size:13px}
+  @media (max-width:480px){header.top .pill{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:40px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(48px,7.2vw,96px);line-height:.95;letter-spacing:-.025em;margin:18px 0 26px;font-variation-settings:"SOFT" 100}
+  .hero h1 em{font-style:italic;font-weight:500;position:relative;white-space:nowrap}
+  .hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.28em;background:var(--grey-mid);z-index:-1;border-radius:4px;transform:rotate(-1deg)}
+  .hero p.lede{font-size:20px;color:var(--ink-soft);max-width:30em;margin:0 0 34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-ctas .pill.ghost{background:var(--yellow)}
+  .hero-art{position:relative}
+  .hero-art .frame{background:var(--white);border-radius:28px;padding:14px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 20px 50px -24px rgba(0,0,0,.25);transform:rotate(1.2deg)}
+  .hero-art .frame img{border-radius:18px;width:100%}
+  .sticker{position:absolute;left:-34px;bottom:-34px;width:150px;height:150px}
+  @media (max-width:600px){.sticker{width:110px;height:110px;left:-8px;bottom:-40px}}
+
+
+  /* ---------- torn edge ---------- */
+  .torn{display:block;width:100%;height:40px;margin-bottom:-1px}
+
+  /* ---------- idea / concept ---------- */
+  .idea{background:var(--paper);padding:60px 0 100px}
+  .idea-head{text-align:center;max-width:780px;margin:0 auto 60px}
+  .idea-head h2{font-family:var(--display);font-weight:600;font-size:clamp(34px,4.6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:24px 0 18px;font-variation-settings:"SOFT" 100}
+  .idea-head h2 em{font-weight:400;background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 90%,transparent 90%);padding:0 .08em}
+  .idea-head p{color:var(--ink-soft);margin:0}
+  .then-now{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media (max-width:820px){.then-now{grid-template-columns:1fr}}
+  .card{background:var(--white);border-radius:24px;padding:16px 16px 30px}
+  .card img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .card .tag{display:inline-block;background:var(--yellow);margin:24px 14px 8px;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px}
+  .card .tag.now{background:var(--grey)}
+  .card h3{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.15;margin:6px 14px 10px;font-variation-settings:"SOFT" 100}
+  .card p{margin:0 14px;color:var(--ink-soft)}
+
+  /* how it works */
+  .how{margin-top:90px;display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+  @media (max-width:900px){.how{grid-template-columns:1fr}}
+  .how h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 14px;font-variation-settings:"SOFT" 100}
+  .how > div > p{color:var(--ink-soft);margin:0 0 28px}
+  ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  ol.steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+  ol.steps .n{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--grey);display:grid;place-items:center;font-family:var(--mono);font-weight:700}
+  ol.steps b{display:block;font-size:19px}
+  ol.steps li:nth-child(2) .n{background:var(--yellow)}
+  ol.steps span{color:var(--ink-soft);font-size:16px}
+  .profile{--bp-ink:#3d3d3b;--bp-paper:#f8f8f6;--bp-grid:rgba(0,0,0,.07);}
+  .profile .bp .ink .tone{fill:#e8e8e5}
+  .profile .bp .ink .rail{fill:#d6d6d2}
+  .profile{background-color:var(--bp-paper);background-image:linear-gradient(var(--bp-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bp-grid) 1px,transparent 1px);background-size:18px 18px;border:2px dashed var(--bp-ink);border-radius:20px;padding:18px}
+  .profile svg{width:100%;height:auto;display:block}
+
+  /* ---------- configurator (blueprint) ---------- */
+  .configure{background-color:#d6ebff;background-image:
+      linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px),
+      linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);
+    background-size:100px 100px,100px 100px,20px 20px,20px 20px;
+    color:var(--bp-ink);padding:90px 0 110px}
+  .configure .kicker{color:var(--bp-ink)}
+  .configure h2{font-family:var(--display);font-weight:700;font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.025em;margin:20px 0 14px;color:var(--ink);font-variation-settings:"SOFT" 100}
+  .configure .intro{font-family:var(--hand);font-size:21px;max-width:40em;margin:0 auto 46px;line-height:1.5}
+  .sheet{background-color:var(--bp-paper);background-image:
+      linear-gradient(var(--bp-grid-strong) 1px,transparent 1px),
+      linear-gradient(90deg,var(--bp-grid-strong) 1px,transparent 1px),
+      linear-gradient(var(--bp-grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--bp-grid) 1px,transparent 1px);
+    background-size:100px 100px,100px 100px,20px 20px,20px 20px;
+    border:2px solid var(--bp-ink);border-radius:6px;box-shadow:8px 8px 0 var(--bp-ink);padding:30px;position:relative}
+  @media (max-width:600px){.sheet{padding:18px;box-shadow:5px 5px 0 var(--bp-ink)}}
+  .sheet + .sheet{margin-top:40px}
+  .step-head{display:flex;align-items:baseline;gap:14px;margin:0 0 20px;flex-wrap:wrap}
+  .step-head .num{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.14em;border:1.5px solid var(--bp-ink);border-radius:999px;padding:3px 10px}
+  .step-head h3{font-family:var(--hand);font-weight:400;font-size:30px;margin:0;line-height:1.1}
+  .step-head small{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+
+  /* width control */
+  .width-ctl{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+  @media (max-width:700px){.width-ctl{grid-template-columns:1fr;gap:14px}}
+  .width-read{font-family:var(--hand);font-size:64px;line-height:1;min-width:4.2ch}
+  .width-read small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:8px}
+  .range-box{position:relative;padding-top:6px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:10px;background:var(--white);border:2px solid var(--bp-ink);border-radius:3px;background-image:repeating-linear-gradient(90deg,transparent 0 9px,rgba(23,63,120,.35) 9px 10px)}
+  input[type=range]::-moz-range-track{height:10px;background:var(--white);border:2px solid var(--bp-ink);border-radius:3px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--blue);border:2px solid var(--bp-ink);margin-top:-12px;box-shadow:2px 2px 0 var(--bp-ink)}
+  input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--blue);border:2px solid var(--bp-ink);box-shadow:2px 2px 0 var(--bp-ink)}
+  .ticks{display:flex;justify-content:space-between;font-family:var(--hand);font-size:18px;margin-top:6px;padding:0 6px}
+
+  /* piece cards */
+  .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+  @media (max-width:480px){.pieces{grid-template-columns:1fr 1fr;gap:12px}}
+  .piece{background:rgba(255,255,255,.55);border:2px dashed var(--bp-ink);border-radius:10px;padding:12px 12px 14px;display:flex;flex-direction:column;position:relative;transition:background .15s ease, transform .15s ease}
+  .piece.on{border-style:solid;background:var(--white);box-shadow:4px 4px 0 var(--bp-ink)}
+  .piece .thumb{width:100%;aspect-ratio:28/21;display:block}
+  .piece h4{font-family:var(--hand);font-weight:400;font-size:21px;line-height:1.2;margin:8px 0 2px}
+  .piece .dims{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;opacity:.8}
+  .piece .note{font-size:14px;line-height:1.35;margin:6px 0 12px;color:var(--ink-soft);flex:1}
+  @media (max-width:480px){.piece .note{display:none}.piece h4{font-size:18px}}
+  .step{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--bp-ink);border-radius:999px;overflow:hidden;background:var(--white)}
+  .step button{width:44px;height:38px;border:0;background:transparent;font:700 22px/1 var(--mono);color:var(--bp-ink);cursor:pointer}
+  .step button:hover:not(:disabled){background:var(--blue)}
+  .step button:disabled{opacity:.3;cursor:default}
+  .step output{font-family:var(--hand);font-size:22px;min-width:2ch;text-align:center}
+  .badge{position:absolute;top:-12px;right:-12px;width:32px;height:32px;border-radius:50%;background:var(--yellow);border:2px solid var(--bp-ink);display:none;place-items:center;font-family:var(--mono);font-weight:700;font-size:14px}
+  .piece.on .badge{display:grid}
+
+  .done-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:2px dashed var(--bp-ink)}
+  .status{font-family:var(--hand);font-size:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .meters{display:flex;gap:6px}
+  .meter{width:56px;height:12px;border:1.5px solid var(--bp-ink);border-radius:2px;background:var(--white);overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--bp-ink);opacity:.7}
+  .meter.empty{border-style:dashed;opacity:.45}
+  .done-row .pill{border-color:var(--bp-ink);color:var(--bp-ink);background:var(--yellow);box-shadow:4px 4px 0 var(--bp-ink)}
+  .done-row .pill:hover{box-shadow:6px 8px 0 var(--bp-ink)}
+
+  /* results */
+  #results[hidden]{display:none}
+  .result-grid{display:grid;grid-template-columns:1fr 260px;gap:26px;align-items:start}
+  @media (max-width:860px){.result-grid{grid-template-columns:1fr}}
+  .drawing{background:rgba(255,255,255,.4);border:1.5px solid var(--bp-ink);border-radius:4px;padding:10px;display:flex;justify-content:center}
+  .drawing svg{width:100%;height:auto;max-height:680px;display:block}
+  .titleblock{border:2px solid var(--bp-ink);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;background:var(--white)}
+  .titleblock > div{padding:10px 12px;border-bottom:1.5px solid var(--bp-ink)}
+  .titleblock > div:last-child{border-bottom:0}
+  .titleblock b{display:block;font-family:var(--hand);font-weight:400;font-size:20px;letter-spacing:0;text-transform:none;margin-top:2px;line-height:1.25}
+  .titleblock .brand{background:var(--blue);font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;text-transform:none}
+  .titleblock .hl{background:var(--yellow)}
+  .titleblock ul{margin:4px 0 0;padding:0;list-style:none;font-family:var(--hand);font-size:17px;letter-spacing:0;text-transform:none;line-height:1.45}
+  .leftovers{margin-top:24px;border:2px dashed #b23a48;border-radius:8px;padding:18px 20px;background:rgba(255,255,255,.6);color:#7d1f2b}
+  .leftovers h4{font-family:var(--hand);font-weight:400;font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .leftovers h4 .count{font-family:var(--mono);font-size:13px;font-weight:700;background:#b23a48;color:#fff;border-radius:999px;padding:3px 12px;letter-spacing:.08em}
+  .leftovers p{margin:0 0 12px;font-size:16px}
+  .leftovers ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .leftovers li{display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid #b23a48;border-radius:999px;padding:4px 14px 4px 6px;font-family:var(--hand);font-size:18px}
+  .leftovers li .x{font-family:var(--mono);font-weight:700;font-size:13px;background:#b23a48;color:#fff;border-radius:999px;padding:2px 8px}
+  .result-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .result-actions .pill{border-color:var(--bp-ink);color:var(--bp-ink);font-size:13px;padding:12px 24px}
+  .result-actions .pill.ghost{background:transparent}
+  .result-actions .pill:not(.ghost){background:var(--blue)}
+
+  /* blueprint SVG strokes */
+  .bp{overflow:visible}
+  .bp .ink *{fill:none;stroke:var(--bp-ink);stroke-width:.24;stroke-linecap:round;stroke-linejoin:round}
+  .bp .ink .f{fill:var(--bp-paper)}
+  .bp .ink .tone{fill:#d3e7fd}
+  .bp .ink .rail{fill:#c4def9}
+  .bp .ink .thin{stroke-width:.14}
+  .bp .ink .h{stroke-width:.13;stroke-dasharray:.7 .5;opacity:.75}
+  .bp .ink .thick{stroke-width:.4}
+  .bp .ink .wall{fill:rgba(255,255,255,.35);stroke-width:.14}
+  .bp .ghost *{fill:none!important;stroke:var(--bp-ink);stroke-width:.14;opacity:.32}
+  .bp .ghost .h{display:none}
+  .bp text{font-family:var(--hand);fill:var(--bp-ink);stroke:none}
+  .bp .lbl{font-size:2.3px}
+  .bp .lbl-sm{font-size:1.7px;letter-spacing:.06px}
+  .bp .dim *{stroke:var(--bp-ink);stroke-width:.12;fill:none}
+  .bp .dim .arrow{fill:var(--bp-ink);stroke:none}
+
+  /* ---------- footer ---------- */
+  footer{padding:60px 0 50px;text-align:center}
+  footer .logo{justify-content:center;margin-bottom:10px}
+  footer p{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0}
+  footer p.copyright{margin-top:14px;letter-spacing:.08em;text-transform:none;font-size:12px;opacity:.8}
+</style>
+</head>
+<body>
+
+<!-- sketch filters shared by every blueprint drawing -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="sk1" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="sk2" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="New Shakes home">
+      <svg viewBox="0 0 20 36" aria-hidden="true"><line x1="2.5" y1="1" x2="2.5" y2="35" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round"/><path d="M5 22.5 L17 10.5 L17 34 L5 34 Z" fill="#d2d2cd" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round"/><path d="M5 19 L17 7 L17 2 L5 2 Z" fill="#ffe633" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>New Shakes</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#idea">The idea</a>
+      <a href="#how">How it hangs</a>
+      <a href="#configure">Configure</a>
+    </nav>
+    <a class="pill" href="#configure">Configure my wall</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="kicker">Modular wall furniture</p>
+          <svg class="squiggle" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 7 q7.5 -7 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <h1>Furniture that <em>hangs out.</em></h1>
+          <p class="lede">Modern, modular pieces inspired by the Shaker peg rail and hung on French cleats. Files, shelves, stands and hooks that lift off and move whenever your life does.</p>
+          <div class="hero-ctas">
+            <a class="pill" href="#configure">Configure my wall</a>
+            <a class="pill ghost" href="#idea">The idea ↓</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="frame">
+            <img src="images/cleat-sketch.jpg" alt="Pencil sketch of a wall rail holding a tablet ledge, a hook with towels and a small two-door cabinet" width="1400" height="950">
+          </div>
+          <svg class="sticker" viewBox="0 0 150 150" aria-hidden="true">
+            <circle cx="75" cy="75" r="70" fill="#e2e2de" stroke="#1c1c1c" stroke-width="2.5"/>
+            <circle cx="75" cy="75" r="40" fill="#ffe633" stroke="#1c1c1c" stroke-width="2"/>
+            <defs><path id="ring" d="M75,75 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/></defs>
+            <g>
+              <text font-family="Space Mono, monospace" font-size="11" font-weight="700" fill="#1c1c1c"><textPath href="#ring" textLength="334" lengthAdjust="spacing">LIFT · SLIDE · HANG · NO NEW HOLES ·</textPath></text>
+            </g>
+            <g transform="translate(75 75) scale(1.45) translate(-10 -18)"><line x1="2.5" y1="1" x2="2.5" y2="35" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round"/><path d="M5 22.5 L17 10.5 L17 34 L5 34 Z" fill="#d2d2cd" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round"/><path d="M5 19 L17 7 L17 2 L5 2 Z" fill="#ffffff" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- torn paper edge -->
+  <svg class="torn" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path fill="#f6f5f1" d="M0 40V22l18-6 14 5 20-9 16 7 22-10 12 6 25-4 18 8 20-9 15 4 26-7 14 9 22-5 19 6 17-10 24 7 13-3 21 8 18-9 16 5 27-6 12 8 22-7 17 3 24-9 15 7 20-4 18 9 22-11 14 6 25-3 16 8 21-8 19 4 15-7 26 9 13-5 22 6 18-10 20 7 17-3 23 8 14-9 21 5 19-6 16 8 24-10 12 6 25-2 18 7 20-9 16 4 22-6 14 8 21-7 18 5 15-8 26 9 13-4 22 7 19-9 L1200 18 V40z"/></svg>
+
+  <!-- ============ THE IDEA ============ -->
+  <section class="idea" id="idea">
+    <div class="wrap">
+      <div class="idea-head center">
+        <p class="kicker">The idea</p>
+        <svg class="squiggle" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 7 q7.5 -7 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h2>Inspired by the simplicity, elegance <em>and practicality</em> of Shaker furniture.</h2>
+        <p>The Shakers solved clutter two hundred years ago with one long rail of pegs. We kept the idea and changed the hardware.</p>
+      </div>
+
+      <div class="then-now">
+        <article class="card">
+          <img src="images/shaker-room.jpg" alt="A Shaker room with a green peg rail holding a clock, a small shelf, hats and a chair hung upside down" width="1400" height="1064" loading="lazy">
+          <span class="tag">Then</span>
+          <h3>Everything off the floor</h3>
+          <p>The Shakers used peg rails to hang not only their coats, but chairs, shelves, clocks and candle boxes. Keeping things off the floor made rooms easier to clean, and gave them the flexibility to move things around.</p>
+        </article>
+        <article class="card">
+          <img src="images/cleat-sketch.jpg" alt="Sketch of a modern wall rail with a tablet ledge, towel hook and small cabinet" width="1400" height="950" loading="lazy">
+          <span class="tag now">Now</span>
+          <h3>New Shakes, same purpose</h3>
+          <p>New Shakes pieces serve the same purpose: modular, flexible furniture for your home. Instead of pegs, each piece drops onto a French cleat, so your wall can change as often as your desk does.</p>
+        </article>
+      </div>
+
+      <!-- how it hangs -->
+      <div class="how" id="how">
+        <div>
+          <p class="kicker">How it hangs</p>
+          <svg class="squiggle" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 7 q7.5 -7 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" fill="none" stroke="#1c1c1c" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <h2>Two 45° edges. Zero fuss.</h2>
+          <p>A French cleat is a strip of wood cut along a 45° bevel. One half screws to the wall; the other lives on the back of every New Shakes piece. Gravity locks them together.</p>
+          <ol class="steps">
+            <li><div class="n">1</div><div><b>Mount the rail</b><span>Screw the wall cleat into studs at the height you like. We suggest 5 feet.</span></div></li>
+            <li><div class="n">2</div><div><b>Drop on a piece</b><span>Hook the matching cleat over the rail. It pulls itself snug against the wall.</span></div></li>
+            <li><div class="n">3</div><div><b>Rearrange anytime</b><span>Lift, slide, re-hang. No new holes, no tools, no patching.</span></div></li>
+          </ol>
+        </div>
+        <div class="profile" id="profile"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONFIGURE MY WALL ============ -->
+  <section class="configure" id="configure">
+    <div class="wrap">
+      <div class="center" style="text-align:center">
+        <p class="kicker">Build it yourself</p>
+        <svg class="squiggle" viewBox="0 0 180 14" aria-hidden="true"><path d="M2 7 q7.5 -7 15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0 t15 0" fill="none" stroke="#173f78" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h2>Configure my wall</h2>
+        <p class="intro">Pick a wall width, choose your pieces, then hit done. We'll sketch the layout and add rails as you need them.</p>
+      </div>
+
+      <!-- step 1 -->
+      <div class="sheet">
+        <div class="step-head"><span class="num">STEP 01</span><h3>How wide is your wall section?</h3><small>2 ft to 6 ft</small></div>
+        <div class="width-ctl">
+          <div class="width-read" aria-live="polite"><span id="widthOut">4′-0″</span><small id="widthIn">48 inches of rail</small></div>
+          <div class="range-box">
+            <label for="width" class="kicker" style="position:absolute;left:-9999px">Wall width in feet</label>
+            <input id="width" type="range" min="2" max="6" step="0.5" value="4">
+            <div class="ticks" aria-hidden="true"><span>2′</span><span>3′</span><span>4′</span><span>5′</span><span>6′</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- step 2 -->
+      <div class="sheet">
+        <div class="step-head"><span class="num">STEP 02</span><h3>Choose what hangs on the cleat</h3><small>Add as many as you like</small></div>
+        <div class="pieces" id="pieces"></div>
+        <div class="done-row">
+          <div class="status" aria-live="polite"><span class="meters" id="meters"></span><span id="statusText"></span></div>
+          <button class="pill" id="doneBtn" type="button">Done: show my wall →</button>
+        </div>
+      </div>
+
+      <!-- results -->
+      <div class="sheet" id="results" hidden tabindex="-1">
+        <div class="step-head"><span class="num">SHEET A-101</span><h3>Your wall, sketched</h3><small>Front elevation</small></div>
+        <div class="result-grid">
+          <div class="drawing" id="drawing"></div>
+          <aside class="titleblock" id="titleblock"></aside>
+        </div>
+        <div id="leftovers"></div>
+        <div class="result-actions">
+          <a class="pill" href="#pieces" id="editBtn">Edit my pieces</a>
+          <button class="pill ghost" id="resetBtn" type="button">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 20 36" aria-hidden="true"><line x1="2.5" y1="1" x2="2.5" y2="35" stroke="#1c1c1c" stroke-width="2.4" stroke-linecap="round"/><path d="M5 22.5 L17 10.5 L17 34 L5 34 Z" fill="#d2d2cd" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round"/><path d="M5 19 L17 7 L17 2 L5 2 Z" fill="#ffe633" stroke="#1c1c1c" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>New Shakes</span>
+    </a>
+    <p>Modular wall furniture · Made to hang around</p>
+    <p class="copyright">© <span id="year">2026</span> New Shakes Furniture. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* ---------------------------------------------------------------
+     Catalog. All sizes in inches. w = width along the rail,
+     h = how far the piece hangs below the top of the rail.
+  ---------------------------------------------------------------- */
+  const ITEMS = [
+    { id:'files', name:'Hanging file cabinet', w:16, h:14,   note:'Letter-size hanging files, within arm’s reach.' },
+    { id:'shelf', name:'Small bookshelf',      w:24, h:12,   note:'Paperbacks, a plant, the good stuff.' },
+    { id:'ipad',  name:'iPad stand',           w:11, h:11,   note:'A landscape ledge for any tablet.' },
+    { id:'pens',  name:'Writing utensil cup',  w:5,  h:10.5, note:'Pens, pencils and a ruler, upright.' },
+    { id:'hook',  name:'Headphone hook',       w:8,  h:17.5, note:'Over-ears hang here, not on the desk.' },
+  ];
+  const MAX_QTY = 9;
+  const RAIL_H = 3.5;        // cleat height (in)
+  const END_MARGIN = 1;      // clear space at each end of the rail (in)
+  const MIN_GAP = 1.5;       // minimum space between pieces (in)
+  const RAIL_HEIGHTS = { 1:[60], 2:[60,36], 3:[78,54,30] };  // top of rail, inches above floor
+
+  const state = { width:4, qty:Object.fromEntries(ITEMS.map(i => [i.id, 0])) };
+
+  /* ---------- tiny SVG helpers (units = inches) ---------- */
+  const R = (x,y,w,h,c='',rx=0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`;
+  const L = (x1,y1,x2,y2,c='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+  const P = (d,c='') => `<path d="${d}" class="${c}"/>`;
+  const C = (cx,cy,r,c='') => `<circle cx="${cx}" cy="${cy}" r="${r}" class="${c}"/>`;
+  const T = (x,y,s,c='lbl',a='start') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+
+  /* Each drawer: origin = top-left of the piece at the top of the rail. */
+  const DRAW = {
+    files: () => [
+      R(2,-1.5,3.2,1.8,'f'), R(6.4,-1.1,3.2,1.4,'f'), R(10.8,-1.5,3.2,1.8,'f'),
+      R(0,0,16,14,'f'), L(0,1.4,16,1.4,'thin'),
+      R(0.2,0,15.6,RAIL_H,'h'),
+      R(1.1,2.4,13.8,10.6,'thin'),
+      R(5.5,4.6,5,2.3,'f'), L(6.2,5.75,9.8,5.75,'thin'),
+      P('M5.8 9.6 q2.2 1.8 4.4 0'),
+    ].join(''),
+    shelf: () => {
+      const books = [[2,1.3,8],[3.4,1,8.8],[4.5,1.5,7.6],[6.1,1.1,8.4],[7.3,1.2,7.2]];
+      return [
+        R(0,0,24,12,'f'), R(1,1,22,10,'tone'), R(0.2,0,23.6,RAIL_H,'h'),
+        ...books.map(([x,w,h]) => R(x,11-h,w,h,'f') + L(x,11-h+1.3,x+w,11-h+1.3,'thin') + L(x,10,x+w,10,'thin')),
+        P('M8.7 11 L12.4 4.7 L13.6 5.3 L10 11 Z','f'),
+        R(15,9.8,6.6,1.2,'f'), R(15.4,8.6,5.8,1.2,'f'), R(15.1,7.4,6.3,1.2,'f'),
+        P('M16.6 7.4 L17 5.3 L19.4 5.3 L19.8 7.4 Z','f'),
+        P('M18.2 5.3 C17.2 3.6 16 3.1 15.4 2.7 M18.2 5.3 C18.5 3.2 19.7 2.3 20.8 2.1 M18.2 5.3 C18 3.8 18.1 2.7 18.3 1.7','thin'),
+        L(1,11,23,11),
+      ].join('');
+    },
+    ipad: () => [
+      R(0.5,0,10,9.6,'f'), R(0.7,0,9.6,RAIL_H,'h'),
+      R(0,9.6,11,1.4,'f'),
+      R(0.8,2.3,9.4,7.3,'f',0.6), R(1.4,2.9,8.2,6.1,'tone',0.2), C(5.5,2.6,0.12,'thin'),
+      P('M2.3 7.9 l1.4 -1.7 l1.2 1 l1.7 -2.3 l1.9 2.6','thin'),
+    ].join(''),
+    pens: () => [
+      R(0.6,0,3.8,4.2,'f'),
+      P('M1.1 4.6 L0.9 -0.4 L1.6 -0.4 L1.8 4.6 Z','f'), P('M0.9 -0.4 L1.25 -1.7 L1.6 -0.4','f'),
+      P('M2.3 4.6 L2.9 -1.2 L3.6 -1.1 L3 4.6 Z','f'), P('M2.9 -1.2 L3.4 -2.4 L3.6 -1.1','f'),
+      R(3.6,-0.3,0.9,5,'f'), L(3.6,0.5,4,0.5,'thin'), L(3.6,1.3,4.1,1.3,'thin'), L(3.6,2.1,4,2.1,'thin'),
+      R(0,4,5,6.5,'f',0.5), L(0,5.2,5,5.2,'thin'), L(0,9.3,5,9.3,'thin'),
+    ].join(''),
+    hook: () => [
+      R(2,0,4,4.2,'f'), L(2,1.5,6,1.5,'h'),
+      P('M4 4.2 V7.8 q0 1.4 1.3 1.4 q1.1 0 1.1 -1.1'),
+      P('M0.9 14 C0.9 7.4 7.5 7.4 7.5 14'), P('M1.6 14 C1.6 8.3 6.8 8.3 6.8 14','thin'),
+      R(-0.2,13,2.2,4.5,'f',0.9), R(6.4,13,2.2,4.5,'f',0.9),
+    ].join(''),
+  };
+
+  function rail(x, y, len){
+    let s = R(x,y,len,RAIL_H,'rail') + L(x,y+1.4,x+len,y+1.4,'h');
+    for (let sx = x + 8; sx < x + len - 2; sx += 16) s += C(sx, y+2.4, 0.38, 'thin') + L(sx-0.25,y+2.4,sx+0.25,y+2.4,'thin');
+    return s;
+  }
+
+  /* Wrap ink in a sketchy double-stroke: a faint offset "ghost" pass + the main pass. */
+  function sketch(inner){
+    return `<g filter="url(#sk2)" class="ghost" transform="translate(1.4,-0.9)"><g transform="scale(10)">${inner}</g></g>`
+         + `<g filter="url(#sk1)" class="ink"><g transform="scale(10)">${inner}</g></g>`;
+  }
+  const svg = (x,y,w,h,body,label,cls='') =>
+    `<svg class="bp ${cls}" viewBox="${x*10} ${y*10} ${w*10} ${h*10}" role="img" aria-label="${label}">${body}</svg>`;
+
+  /* ---------- formatting ---------- */
+  const ftIn = inches => { const f = Math.floor(inches/12), i = Math.round(inches - f*12); return `${f}′-${i}″`; };
+  const plural = (n, s, p = s + 's') => `${n} ${n === 1 ? s : p}`;
+
+  /* ---------- profile diagram (how it hangs) ---------- */
+  function drawProfile(){
+    // side section of a wall, a wall cleat, and a piece's cleat hooking over it
+    const ink = [
+      R(0,0,4,30,'tone'), L(4,0,4,30,'thick'),
+      ...Array.from({length:10},(_,k)=>L(0,k*3+3,4,k*3,'thin')),
+      // wall cleat: 45° bevel slopes down toward the wall
+      P('M4 13 L6.4 10.6 L6.4 17.5 L4 17.5 Z','rail'),
+      // piece cleat drops in behind it, matching bevel
+      P('M4 13 L6.4 10.6 L6.4 6.4 L4 8.8 Z','f'),
+      // piece back panel + box
+      P('M6.4 5.5 L7.6 5.5 L7.6 26 L6.4 26 Z','f'),
+      P('M7.6 9 L18 9 L18 26 L7.6 26','f'),
+      L(7.6,17.5,18,17.5,'thin'), R(10.6,12,4.5,2,'thin'),
+      // screw into the stud
+      L(5.8,15.5,1,15.5,'h'),
+    ].join('');
+    const text = [
+      T(22,8.5,'piece cleat','lbl-sm'), P('M21.6 8 L5.4 9','thin'),
+      T(22,15.5,'wall cleat (45°)','lbl-sm'), P('M21.6 15 L5.6 15','thin'),
+      T(22,22.5,'your new shelf','lbl-sm'),
+      T(0.4,33,'WALL','lbl-sm'),
+    ].join('');
+    const textInk = `<g class="ink" transform="scale(10)">${text.replace(/<text[^>]*>[^<]*<\/text>/g,'')}</g>`;
+    const textOnly = `<g transform="scale(10)">${text.match(/<text[^>]*>[^<]*<\/text>/g).join('')}</g>`;
+    document.getElementById('profile').innerHTML =
+      svg(-2,-2,42,38, sketch(ink) + textInk + textOnly, 'Side section of a French cleat: a 45 degree wall cleat with the matching cleat on the back of a piece hooked over it');
+  }
+
+  /* ---------- piece cards ---------- */
+  const piecesEl = document.getElementById('pieces');
+  function thumb(item){
+    const VW = 28, VH = 21;
+    const x0 = (item.w - VW) / 2;
+    return svg(x0,-3.5,VW,VH, sketch(rail(x0, 0, VW) + DRAW[item.id]()), `Blueprint sketch of the ${item.name}`, 'thumb');
+  }
+  piecesEl.innerHTML = ITEMS.map(it => `
+    <div class="piece" data-id="${it.id}">
+      <span class="badge" aria-hidden="true">0</span>
+      ${thumb(it)}
+      <h4>${it.name}</h4>
+      <div class="dims">${it.w}″ W × ${it.h}″ H</div>
+      <p class="note">${it.note}</p>
+      <div class="step">
+        <button type="button" data-d="-1" aria-label="Remove one ${it.name}">−</button>
+        <output aria-label="${it.name} quantity">0</output>
+        <button type="button" data-d="1" aria-label="Add one ${it.name}">+</button>
+      </div>
+    </div>`).join('');
+
+  piecesEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-d]'); if (!b) return;
+    const id = b.closest('.piece').dataset.id;
+    state.qty[id] = Math.max(0, Math.min(MAX_QTY, state.qty[id] + Number(b.dataset.d)));
+    refresh();
+  });
+
+  const widthEl = document.getElementById('width');
+  widthEl.addEventListener('input', () => { state.width = Number(widthEl.value); refresh(); });
+
+  /* ---------- layout engine ---------- */
+  function plan(){
+    const Wi = state.width * 12, usable = Wi - END_MARGIN*2;
+    let idx = 0;
+    const list = [];
+    ITEMS.forEach(it => { for (let k = 0; k < state.qty[it.id]; k++) list.push({ it, i: idx++ }); });
+    const bigFirst = [...list].sort((a,b) => b.it.w - a.it.w || a.i - b.i);    // best packing
+    const smallFirst = [...list].sort((a,b) => a.it.w - b.it.w || a.i - b.i);  // most pieces when overfull
+
+    const attempt = (n, order = bigFirst) => {
+      const rails = Array.from({length:n}, () => ({ used:0, items:[] }));
+      const left = [];
+      for (const o of order){
+        const r = rails.find(r => r.used + (r.items.length ? MIN_GAP : 0) + o.it.w <= usable);
+        if (r){ r.used += (r.items.length ? MIN_GAP : 0) + o.it.w; r.items.push(o); }
+        else left.push(o.it);
+      }
+      return { rails, left };
+    };
+
+    let res;
+    for (let n = 1; n <= 3; n++){ res = attempt(n); if (!res.left.length) break; }
+    if (res.left.length){                     // too much for 3 rails: hang as many pieces as possible
+      const alt = attempt(3, smallFirst);
+      if (alt.left.length < res.left.length) res = alt;
+    }
+    res.left.sort((a,b) => ITEMS.indexOf(a) - ITEMS.indexOf(b));
+
+    const H = RAIL_HEIGHTS[res.rails.length];
+    res.rails.forEach((r, k) => {
+      r.h = H[k];
+      r.items.sort((a,b) => a.i - b.i);                    // keep catalog order on each rail
+      const n = r.items.length, sumW = r.items.reduce((s,o) => s + o.it.w, 0);
+      const gap = n > 1 ? Math.min(Math.max(MIN_GAP, (usable - sumW) / (n + 1)), 8) : 0;
+      let x = END_MARGIN + (usable - (sumW + gap*(n-1))) / 2;
+      r.items.forEach(o => { o.x = x; x += o.it.w + gap; });
+    });
+    return { ...res, Wi, usable, total: list.length };
+  }
+
+  /* ---------- live status ---------- */
+  function refresh(){
+    document.getElementById('widthOut').textContent = ftIn(state.width*12);
+    document.getElementById('widthIn').textContent = `${state.width*12} inches of rail`;
+
+    piecesEl.querySelectorAll('.piece').forEach(card => {
+      const q = state.qty[card.dataset.id];
+      card.classList.toggle('on', q > 0);
+      card.querySelector('output').textContent = q;
+      card.querySelector('.badge').textContent = q;
+      card.querySelector('[data-d="-1"]').disabled = q === 0;
+      card.querySelector('[data-d="1"]').disabled = q === MAX_QTY;
+    });
+
+    const p = plan();
+    const meters = [0,1,2].map(k => {
+      const r = p.rails[k];
+      if (!r || !p.total) return `<span class="meter empty"><i style="width:0"></i></span>`;
+      return `<span class="meter" title="Rail ${k+1}"><i style="width:${Math.min(100, r.used / p.usable * 100)}%"></i></span>`;
+    }).join('');
+    document.getElementById('meters').innerHTML = meters;
+
+    let msg;
+    if (!p.total) msg = 'Add a piece or two to get started.';
+    else if (!p.left.length) msg = `${plural(p.total,'piece')} · fits on ${plural(p.rails.length,'rail')}`;
+    else msg = `${plural(p.left.length,'piece')} won’t fit. Try a wider wall?`;
+    document.getElementById('statusText').textContent = msg;
+  }
+
+  /* ---------- result drawing ---------- */
+  function drawWall(p){
+    const Wi = p.Wi, WH = 96;
+    const ML = 15, MR = 6, MT = 7, MB = 15;
+    const yOf = h => WH - h;
+
+    let ink = R(0,0,Wi,WH,'wall');
+    ink += L(0,0,Wi,0,'h');
+    ink += L(-4,WH,Wi+4,WH,'thick');
+    for (let x = -4; x < Wi + 4; x += 2.2) ink += L(x,WH+3,x+3,WH,'thin');
+
+    p.rails.forEach(r => {
+      const top = yOf(r.h);
+      ink += rail(0, top, Wi);
+      r.items.forEach(o => { ink += `<g transform="translate(${o.x} ${top})">${DRAW[o.it.id]()}</g>`; });
+    });
+
+    // height ruler on the left
+    let dim = `<line x1="-2.5" y1="0" x2="-2.5" y2="${WH}"/>`;
+    for (let h = 0; h <= WH; h += 6) dim += `<line x1="-2.5" y1="${yOf(h)}" x2="${h % 12 ? -3.4 : -4.3}" y2="${yOf(h)}"/>`;
+    // width dimension at the bottom
+    const dy = WH + 8.5;
+    dim += `<line x1="0" y1="${dy}" x2="${Wi}" y2="${dy}"/><line x1="0" y1="${dy-2}" x2="0" y2="${dy+2}"/><line x1="${Wi}" y1="${dy-2}" x2="${Wi}" y2="${dy+2}"/>`;
+    dim += `<path class="arrow" d="M0 ${dy} l1.8 -0.7 v1.4z"/><path class="arrow" d="M${Wi} ${dy} l-1.8 -0.7 v1.4z"/>`;
+
+    let text = '';
+    p.rails.forEach((r, k) => {
+      const y = yOf(r.h) + RAIL_H/2;
+      dim += `<path class="arrow" d="M-0.6 ${y} l-1.8 -0.9 v1.8z"/>`;
+      text += T(-5, y + 0.4, ftIn(r.h), 'lbl', 'end');
+      text += T(-5, y + 2.4, `RAIL ${'ABC'[k]}`, 'lbl-sm', 'end');
+    });
+    text += T(-5, WH + 0.6, '0′', 'lbl-sm', 'end');
+    text += T(-5, 0.6, '8′ CLG', 'lbl-sm', 'end');
+    const labelBg = `<rect x="${Wi/2 - 6}" y="${dy - 1.8}" width="12" height="3.2" fill="var(--bp-paper)"/>`;
+    text += labelBg + T(Wi/2, dy + 0.85, ftIn(Wi), 'lbl', 'middle');
+
+    const label = `Front elevation of a ${ftIn(Wi)} wall with ${plural(p.rails.length,'rail')} holding ${plural(p.total - p.left.length,'piece')}`;
+    return svg(-ML, -MT, Wi + ML + MR, WH + MT + MB,
+      sketch(ink) + `<g class="dim" transform="scale(10)">${dim}</g><g transform="scale(10)">${text}</g>`, label);
+  }
+
+  function showResults(){
+    const p = plan();
+    document.getElementById('drawing').innerHTML = drawWall(p);
+
+    const counts = {};
+    p.rails.forEach(r => r.items.forEach(o => { counts[o.it.name] = (counts[o.it.name] || 0) + 1; }));
+    const hung = Object.entries(counts);
+    const today = new Date().toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' });
+    document.getElementById('titleblock').innerHTML = `
+      <div class="brand">New Shakes</div>
+      <div>Project<b>My wall</b></div>
+      <div>Wall width<b>${ftIn(p.Wi)} (${p.Wi}″)</b></div>
+      <div>Rails<b>${p.rails.map((r,k) => `${'ABC'[k]} @ ${ftIn(r.h)}`).join('<br>')}</b></div>
+      <div class="hl">On the wall
+        ${hung.length ? `<ul>${hung.map(([n,c]) => `<li>${c} × ${n}</li>`).join('')}</ul>` : `<b>Nothing yet, just a rail</b>`}
+      </div>
+      <div>Drawn<b>${today} · Not to scale</b></div>`;
+
+    const lo = document.getElementById('leftovers');
+    if (p.left.length){
+      const lc = {};
+      p.left.forEach(it => { lc[it.name] = (lc[it.name] || 0) + 1; });
+      lo.innerHTML = `<div class="leftovers" role="status">
+        <h4>Didn’t fit on the wall <span class="count">${plural(p.left.length,'piece')}</span></h4>
+        <p>Three rails is the max for one wall section.${state.width < 6 ? ' Try a wider wall, or' : ' Try'} swapping a big piece for a smaller one.</p>
+        <ul>${Object.entries(lc).map(([n,c]) => `<li><span class="x">×${c}</span>${n}</li>`).join('')}</ul>
+      </div>`;
+    } else lo.innerHTML = '';
+
+    const res = document.getElementById('results');
+    res.hidden = false;
+    res.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' });
+    res.focus({ preventScroll:true });
+    document.getElementById('doneBtn').textContent = 'Update my wall →';
+  }
+
+  document.getElementById('doneBtn').addEventListener('click', showResults);
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    ITEMS.forEach(it => state.qty[it.id] = 0);
+    state.width = 4; widthEl.value = 4;
+    document.getElementById('results').hidden = true;
+    document.getElementById('doneBtn').textContent = 'Done: show my wall →';
+    refresh();
+    document.getElementById('configure').scrollIntoView({ behavior:'smooth' });
+  });
+
+  drawProfile();
+  refresh();
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
