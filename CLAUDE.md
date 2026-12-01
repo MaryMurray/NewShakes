@@ -6,7 +6,7 @@ Marketing site for **New Shakes**, a furniture company selling modern modular fu
 
 - `index.html`: the whole site. HTML, CSS and JS are all inline. There is no build step and there are no dependencies except Google Fonts.
 - `images/shaker-room.jpg`, `images/cleat-sketch.jpg`: cropped from `Flyer_New Shakes Furniture.png` and used on the page.
-- `C1.PNG`, `C2.PNG`, `C3.PNG` (Chani app screenshots), `sunlight.png` (sunlighttax.com), `Flyer_New Shakes Furniture.png`, `Assets/`: visual references only. The page doesn't load any of them.
+- `C1.PNG`, `C2.PNG`, `C3.PNG` (Chani app screenshots), `sunlight.png` (sunlighttax.com), `Flyer_New Shakes Furniture.png`: visual references only. The page doesn't load any of them. The screenshots are git-ignored; the flyer is committed.
 
 To preview, open `index.html` in a browser.
 
